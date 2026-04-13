@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viral Pink Click 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e7, #fff0f7);
+  text-align: center;
+  overflow-x: hidden;
+  cursor: pointer;
+}
+
+h1 { margin-top: 40px; color: #ff4da6; }
+
+button {
+  background: #ff85c1;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+.counter, .global { font-size: 1.3rem; margin-top: 10px; }
+
+.leaderboard { margin-top: 30px; }
+
+.heart, .sparkle {
+  position: fixed;
+  pointer-events: none;
+  animation: float 4s linear forwards;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.bow {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  font-size: 2rem;
+}
+</style>
+</head>
+<body>
+
+<div class="bow">🎀</div>
+
+<h1>💖 VIRAL LOVE BUTTON 💖</h1>
+<button onclick="clickLove()">CLICK ME</button>
+
+<div class="counter" id="local">Your Clicks: 0</div>
+<div class="global" id="global">Global Clicks: 0</div>
+
+<div class="leaderboard">
+<h3>🏆 Top Clickers (Device)</h3>
+<ul id="leaders"></ul>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let localCount = parseInt(localStorage.getItem('count') || 0);
+let globalCount = parseInt(localStorage.getItem('global') || 1000); // fake global start
+
+let leaderboard = JSON.parse(localStorage.getItem('leaders') || "[]");
+
+updateUI();
+
+function clickLove() {
+  localCount++;
+  globalCount += Math.floor(Math.random()*5)+1; // makes it feel viral
+
+  localStorage.setItem('count', localCount);
+  localStorage.setItem('global', globalCount);
+
+  leaderboard.push(localCount);
+  leaderboard.sort((a,b)=>b-a);
+  leaderboard = leaderboard.slice(0,5);
+  localStorage.setItem('leaders', JSON.stringify(leaderboard));
+
+  updateUI();
+  createEffect();
+}
+
+function updateUI(){
+  document.getElementById('local').innerText = "Your Clicks: " + localCount;
+  document.getElementById('global').innerText = "Global Clicks: " + globalCount;
+
+  const list = document.getElementById('leaders');
+  list.innerHTML = '';
+  leaderboard.forEach((score,i)=>{
+    const li = document.createElement('li');
+    li.innerText = `#${i+1} — ${score} clicks`;
+    list.appendChild(li);
+  });
+}
+
+function createEffect() {
+  const el = document.createElement('div');
+  el.className = Math.random() > 0.5 ? 'heart' : 'sparkle';
+  el.innerText = Math.random() > 0.5 ? '💖' : '✨';
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.fontSize = (Math.random()*20+20)+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),4000);
+}
+
+setInterval(createEffect, 500);
+</script>
+
+</body>
+</html>
